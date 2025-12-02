@@ -1,6 +1,6 @@
 'use client';
 
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import { Monster } from '@/lib/actions';
 
 interface GameProps {
@@ -33,6 +33,37 @@ export default function Game({ initialMonsters, initialQuotes }: GameProps) {
   
   // Helper: Roll Die
   const rollDie = (sides: number) => Math.floor(Math.random() * sides);
+
+  // Keyboard Navigation
+  useEffect(() => {
+    const handleKeyDown = (event: KeyboardEvent) => {
+      const { code } = event;
+
+      if (gameState === 'EXPLORE') {
+        // Allow Forward on WASD, Arrows, Enter, Space
+        if (['KeyW', 'KeyA', 'KeyS', 'KeyD', 'ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight', 'Enter', 'Space'].includes(code)) {
+          event.preventDefault(); // Prevent scroll on Space/Arrows
+          handleForward();
+        }
+      } else if (gameState === 'COMBAT') {
+        // Allow Attack on Enter, Space. Block Movement keys.
+        if (['Enter', 'Space'].includes(code)) {
+          event.preventDefault();
+          handleAttack();
+        }
+        // Explicitly ignore movement keys in combat to enforce "Room Rules"
+        // No logic needed, just don't call handleForward
+      } else if (gameState === 'GAME_OVER') {
+        // Allow Restart on R, Enter
+        if (['KeyR', 'Enter'].includes(code)) {
+          window.location.reload();
+        }
+      }
+    };
+
+    window.addEventListener('keydown', handleKeyDown);
+    return () => window.removeEventListener('keydown', handleKeyDown);
+  }, [gameState, turn, currentMonster]); // Dependencies for closure state
 
   const handleForward = () => {
     if (gameState === 'GAME_OVER') return;
