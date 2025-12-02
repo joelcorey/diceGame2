@@ -6,7 +6,7 @@ export default async function Home() {
   const quotes = await getQuotes();
 
   return (
-    <main className="py-5">
+    <main className="h-dvh w-full flex flex-col justify-center items-center bg-[var(--bg-color)] overflow-hidden">
       <Game initialMonsters={monsters} initialQuotes={quotes} />
     </main>
   );

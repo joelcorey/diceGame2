@@ -163,73 +163,75 @@ export default function Game({ initialMonsters, initialQuotes }: GameProps) {
 
   // Render
   return (
-    <div className="container">
-        <div className="mb-1 bg-primary d-inline-block" style={{height: '10px', width: '100%'}}></div>
-        <div className="row">
-            <div className="col-sm-4"></div>
-            <div className="col-sm-4">
+    <div className="w-full max-w-xl mx-auto px-4 relative"> {/* Adjusted from container */}
+        {/* Top Separator */}
+        <div className="my-4 h-2 w-full bg-[var(--accent-gold)] opacity-70"></div>
+
+        <div className="flex flex-wrap -mx-2 mb-4"> {/* Replaced row */}
+            <div className="w-full sm:w-1/3 px-2"></div> {/* col-sm-4 equivalent */}
+            <div className="w-full sm:w-1/3 px-2"> {/* col-sm-4 equivalent for main game area */}
                 
-                <div className="card">
-                    <img className="card-img-top" id="main" src={mainImage} alt="Card image cap" />
+                <div className="bg-[var(--card-bg)] border-2 border-[var(--card-border)] rounded shadow-lg relative"> {/* Replaced card */}
+                    <img className="w-full h-auto rounded-t" id="main" src={mainImage} alt="Main scenery" />
                     
                     {monsterImage && (
                         <img 
-                            className="card-img-overlay h-75 ml-5 mt-5" 
+                            className="absolute top-0 left-0 w-full h-3/4 object-contain ml-5 mt-5" // Replaced card-img-overlay
                             src={monsterImage} 
                             alt="Monster" 
                         />
                     )}
                     
-                    <div className="card-body">
-                      <h4 className="card-title" style={{minHeight: '1.5em'}}>{mainTitle}</h4> 
+                    <div className="p-4"> {/* Replaced card-body */}
+                      <h4 className="font-[var(--font-heading)] text-[var(--accent-gold)] text-2xl font-bold mb-2" style={{minHeight: '1.5em'}}>{mainTitle}</h4> {/* Replaced card-title */}
                       
-                      <p className="card-text">
+                      <p className="text-[var(--text-main)] text-base"> {/* Replaced card-text */}
                         {monsterSubText}
                       </p>
                     </div>
                 </div>
                 
-                <form onSubmit={(e) => e.preventDefault()}>
-                    <div className="form-group mt-3">
+                <form onSubmit={(e) => e.preventDefault()} className="mt-6"> {/* Replaced form-group mt-3 */}
+                    <div className="flex justify-center">
                         {gameState === 'EXPLORE' && (
-                             <button className="btn btn-primary btn-lg" onClick={handleForward}>Forward</button>
+                             <button className="py-3 px-6 text-lg font-[var(--font-heading)] uppercase tracking-wide rounded shadow-md transition duration-300 ease-in-out bg-[var(--btn-primary-bg)] border-2 border-[var(--btn-primary-border)] text-white hover:bg-[var(--btn-primary-hover)]" onClick={handleForward}>Forward</button>
                         )}
                         {gameState === 'COMBAT' && (
-                             <button className="btn btn-outline-primary btn-lg" onClick={handleAttack}>Attack</button> 
+                             <button className="py-3 px-6 text-lg font-[var(--font-heading)] uppercase tracking-wide rounded shadow-md transition duration-300 ease-in-out text-[var(--accent-gold)] border-2 border-[var(--accent-gold)] hover:bg-[var(--accent-gold)] hover:text-black" onClick={handleAttack}>Attack</button> 
                         )}
                         {gameState === 'GAME_OVER' && (
-                            <button className="btn btn-warning btn-lg" onClick={() => window.location.reload()}>Restart</button>
+                            <button className="py-3 px-6 text-lg font-[var(--font-heading)] uppercase tracking-wide rounded shadow-md transition duration-300 ease-in-out bg-[#8a6d3b] border-2 border-[#6d562e] text-white hover:bg-[#a48246]" onClick={() => window.location.reload()}>Restart</button>
                         )}
                     </div>
                 </form>
 
             </div>
-            <div className="col-sm-4"></div>
+            <div className="w-full sm:w-1/3 px-2"></div> {/* col-sm-4 equivalent */}
         </div>
 
-        <div className="mb-1 bg-primary d-inline-block" style={{height: '10px', width: '100%'}}></div>
+        {/* Bottom Separator */}
+        <div className="my-4 h-2 w-full bg-[var(--accent-gold)] opacity-70"></div>
 
-        <div className="row">
-            <div className="col-sm-4"></div>
-                <div className="col-sm-4">
-                    <div className="card">
-                        <div className="card-body">
+        <div className="flex flex-wrap -mx-2"> {/* Replaced row */}
+            <div className="w-full sm:w-1/3 px-2"></div> {/* col-sm-4 equivalent */}
+                <div className="w-full sm:w-1/3 px-2"> {/* col-sm-4 equivalent for info area */}
+                    <div className="bg-[var(--card-bg)] border-2 border-[var(--card-border)] rounded shadow-lg"> {/* Replaced card */}
+                        <div className="p-4"> {/* Replaced card-body */}
 
-                            <p className="card-text">
+                            <p className="text-[var(--text-main)] text-base mb-4"> {/* Replaced card-text */}
                                 {subText}
                             </p>
 
-                            <h4 className="card-title">Info:</h4>
+                            <h4 className="font-[var(--font-heading)] text-[var(--accent-gold)] text-xl font-bold mb-2">Info:</h4> {/* Replaced card-title */}
 
-                            <table className="table table-sm">
-                                <tbody>
+                            <table className="w-full text-[var(--text-main)] border-collapse"><tbody>
                                     <tr>
-                                        <td>Turn:</td>
-                                        <td>{turn}</td>
+                                        <td className="py-2 border-t border-[var(--card-border)]">Turn:</td>
+                                        <td className="py-2 border-t border-[var(--card-border)]">{turn}</td>
                                     </tr>
                                     <tr>
-                                        <td>Health:</td>
-                                        <td>{playerHealth}</td>
+                                        <td className="py-2 border-t border-[var(--card-border)]">Health:</td>
+                                        <td className="py-2 border-t border-[var(--card-border)]">{playerHealth}</td>
                                     </tr>
                                 </tbody>
                             </table>
@@ -248,14 +250,14 @@ export default function Game({ initialMonsters, initialQuotes }: GameProps) {
                 left: 0,
                 width: '100vw',
                 height: '100vh',
-                display: 'flex',
+                display: 'flex', // Changed to flex
                 justifyContent: 'center',
                 alignItems: 'center',
                 zIndex: 1000,
                 flexDirection: 'column'
             }}>
-                <p className="display-4">You have lost the game. :'(</p>
-                <button className="btn btn-light mt-3" onClick={() => window.location.reload()}>Try Again</button>
+                <p className="text-4xl font-bold mb-4">You have lost the game. :'(</p> {/* Replaced display-4 */}
+                <button className="py-3 px-6 text-lg font-[var(--font-heading)] uppercase tracking-wide rounded shadow-md transition duration-300 ease-in-out bg-gray-600 border-2 border-gray-700 text-white hover:bg-gray-700 mt-3" onClick={() => window.location.reload()}>Try Again</button> {/* Replaced btn btn-light */}
             </div>
         )}
     </div>
