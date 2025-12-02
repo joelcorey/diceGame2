@@ -163,31 +163,31 @@ export default function Game({ initialMonsters, initialQuotes }: GameProps) {
 
   // Render
   return (
-    <div className="w-full max-w-xl mx-auto px-4 relative"> {/* Adjusted from container */}
+    <div className="w-full max-w-sm mx-auto px-4 relative"> {/* Adjusted to max-w-sm for mobile style */}
         {/* Top Separator */}
         <div className="my-4 h-2 w-full bg-[var(--accent-gold)] opacity-70"></div>
 
-        <div className="flex flex-wrap -mx-2 mb-4"> {/* Replaced row */}
-            <div className="w-full sm:w-1/3 px-2"></div> {/* col-sm-4 equivalent */}
-            <div className="w-full sm:w-1/3 px-2"> {/* col-sm-4 equivalent for main game area */}
+        <div className="flex flex-col mb-4"> {/* Replaced grid with simple flex-col */}
+            <div className="w-full"> {/* Full width column */}
                 
-                <div className="bg-[var(--card-bg)] border-2 border-[var(--card-border)] rounded shadow-lg relative"> {/* Replaced card */}
-                    <img className="w-full h-auto rounded-t" id="main" src={mainImage} alt="Main scenery" />
-                    
-                    {monsterImage && (
-                        <img 
-                            className="absolute top-0 left-0 w-full h-3/4 object-contain ml-5 mt-5" // Replaced card-img-overlay
-                            src={monsterImage} 
-                            alt="Monster" 
-                        />
-                    )}
-                    
-                    <div className="p-4"> {/* Replaced card-body */}
-                      <h4 className="font-[var(--font-heading)] text-[var(--accent-gold)] text-2xl font-bold mb-2" style={{minHeight: '1.5em'}}>{mainTitle}</h4> {/* Replaced card-title */}
-                      
-                      <p className="text-[var(--text-main)] text-base"> {/* Replaced card-text */}
-                        {monsterSubText}
-                      </p>
+                <div className="bg-[var(--card-bg)] border-2 border-[var(--card-border)] rounded shadow-lg relative p-4 mb-4">
+                    <div className="grid grid-cols-3 gap-4 items-center"> {/* Main grid for card content */}
+                        <div className="col-span-1 flex justify-center items-center"> {/* Image container */}
+                            <img className="w-full h-auto" id="main" src={mainImage} alt="Main scenery" /> {/* Image w-full of its col */}
+                            {monsterImage && (
+                                <img 
+                                    className="absolute top-0 left-0 w-full h-3/4 object-contain ml-5 mt-5" 
+                                    src={monsterImage} 
+                                    alt="Monster" 
+                                />
+                            )}
+                        </div>
+                        <div className="col-span-2"> {/* Text content for the card */}
+                            <h4 className="font-[var(--font-heading)] text-[var(--accent-gold)] text-2xl font-bold mb-2" style={{minHeight: '1.5em'}}>{mainTitle}</h4>
+                            <p className="text-[var(--text-main)] text-base">
+                                {monsterSubText}
+                            </p>
+                        </div>
                     </div>
                 </div>
                 
@@ -206,15 +206,13 @@ export default function Game({ initialMonsters, initialQuotes }: GameProps) {
                 </form>
 
             </div>
-            <div className="w-full sm:w-1/3 px-2"></div> {/* col-sm-4 equivalent */}
         </div>
 
         {/* Bottom Separator */}
         <div className="my-4 h-2 w-full bg-[var(--accent-gold)] opacity-70"></div>
 
-        <div className="flex flex-wrap -mx-2"> {/* Replaced row */}
-            <div className="w-full sm:w-1/3 px-2"></div> {/* col-sm-4 equivalent */}
-                <div className="w-full sm:w-1/3 px-2"> {/* col-sm-4 equivalent for info area */}
+        <div className="flex flex-col"> {/* Replaced grid with simple flex-col */}
+                <div className="w-full"> {/* Full width column */}
                     <div className="bg-[var(--card-bg)] border-2 border-[var(--card-border)] rounded shadow-lg"> {/* Replaced card */}
                         <div className="p-4"> {/* Replaced card-body */}
 
