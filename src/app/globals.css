@@ -1,0 +1,118 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --bg-color: #121212;
+  --card-bg: #1e1e1e;
+  --card-border: #333333;
+  --text-main: #e0e0e0;
+  --text-muted: #a0a0a0;
+  --accent-gold: #c5a059;
+  --btn-primary-bg: #5a2e2e;
+  --btn-primary-border: #3e1f1f;
+  --btn-primary-hover: #7a3e3e;
+  --font-heading: 'Cinzel', serif;
+  --font-body: 'Lato', sans-serif;
+}
+
+body {
+  background-color: var(--bg-color);
+  color: var(--text-main);
+  font-family: var(--font-body);
+}
+
+h1, h2, h3, h4, h5, h6, .card-title {
+  font-family: var(--font-heading);
+  color: var(--accent-gold);
+  text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.8);
+}
+
+/* Card Styling */
+.card {
+  background-color: var(--card-bg);
+  border: 2px solid var(--card-border);
+  border-radius: 4px;
+  box-shadow: 0 10px 20px rgba(0,0,0,0.5);
+  margin-bottom: 1rem;
+}
+
+.card-body {
+  padding: 1.5rem;
+}
+
+.card-text {
+  color: var(--text-main);
+  font-size: 1.1rem;
+}
+
+/* Table Styling */
+.table {
+  color: var(--text-main);
+}
+
+.table td {
+  border-top: 1px solid var(--card-border);
+}
+
+/* Button Styling */
+.btn {
+  font-family: var(--font-heading);
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  border-radius: 2px;
+  transition: all 0.3s ease;
+}
+
+.btn-primary {
+  background-color: var(--btn-primary-bg);
+  border-color: var(--btn-primary-border);
+  color: #dcdcdc;
+}
+
+.btn-primary:hover, .btn-primary:focus, .btn-primary:active {
+  background-color: var(--btn-primary-hover) !important;
+  border-color: var(--btn-primary-border) !important;
+  box-shadow: 0 0 10px rgba(197, 160, 89, 0.2);
+}
+
+.btn-outline-primary {
+  color: var(--accent-gold);
+  border-color: var(--accent-gold);
+}
+
+.btn-outline-primary:hover {
+  background-color: var(--accent-gold);
+  color: #000;
+  border-color: var(--accent-gold);
+}
+
+.btn-warning {
+  background-color: #8a6d3b;
+  border-color: #6d562e;
+  color: #fff;
+}
+
+.btn-warning:hover {
+  background-color: #a48246;
+  border-color: #8a6d3b;
+}
+
+/* Decorative Separators */
+.bg-primary {
+  background-color: var(--accent-gold) !important;
+  opacity: 0.7;
+}
+
+/* Overlay */
+#overlay {
+  background-color: rgba(0, 0, 0, 0.95) !important;
+  font-family: var(--font-heading);
+}
+
+/* Form Inputs if any (Bootstrap defaults are white) */
+.form-control {
+  background-color: #2a2a2a;
+  border: 1px solid #444;
+  color: white;
+}
